@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff9ecb,#ffe6f2);
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    color:#ff4d88;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+.card{
+    background:white;
+    padding:35px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    width:360px;
+    animation:pop 0.6s ease;
+}
+
+@keyframes pop{
+    from{
+        transform:scale(0.7);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.photo{
+    width:160px;
+    height:160px;
+    object-fit:cover;
+    border-radius:50%;
+    margin-bottom:20px;
+    border:5px solid #ff4d6d;
+}
+
+h1{
+    margin-bottom:25px;
+}
+
+.buttons{
+    position:relative;
+    height:90px;
+}
+
+button{
+    padding:12px 30px;
+    font-size:16px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.25s;
+}
+
+/* YES button animation */
+#yesBtn{
+    background:#ff4d6d;
+    color:white;
+}
+
+#yesBtn:hover{
+    transform:scale(1.15);
+}
+
+/* NO button */
+#noBtn{
+    position:absolute;
+    background:#ddd;
+}
+
+.result{
+    display:none;
+    margin-top:20px;
+}
+
+.result img{
+    width:100%;
+    border-radius:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Hearts Generator -->
+<script>
+for(let i=0;i<20;i++){
+    let heart=document.createElement("div");
+    heart.innerHTML="❤";
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+10)+"px";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+}
+</script>
+
+<div class="card">
+
+    <!-- YOUR PHOTO -->
+    <img src="photo.jpg" class="photo">
+
+    <h1>preeto will you be my valentine? 💘</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <div class="result" id="result">
+        <h2>YAY!! 🎉💖</h2>
+
+        <!-- Surprise GIF -->
+        <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+    </div>
+
+</div>
+
+<script>
+
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const result=document.getElementById("result");
+
+function moveNoButton(){
+
+    const card=document.querySelector(".card");
+
+    const maxX=card.offsetWidth-100;
+    const maxY=card.offsetHeight-60;
+
+    const x=Math.random()*maxX;
+    const y=Math.random()*maxY;
+
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+}
+
+noBtn.addEventListener("mouseover",moveNoButton);
+noBtn.addEventListener("click",moveNoButton);
+
+yesBtn.addEventListener("click",()=>{
+
+    document.querySelector(".buttons").style.display="none";
+    result.style.display="block";
+
+});
+
+</script>
+
+</body>
+</html>
